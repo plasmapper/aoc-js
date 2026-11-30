@@ -20,7 +20,7 @@ export default class  {
   parse(input) {
     let consoleLine = this.solConsole.addLine("Parsing...");
 
-    let enhancementRules = input.split(/\r?\n/).map((line, index) => {
+    let enhancementRules = input.trim().split(/\r?\n/).map((line, index) => {
       let match = line.match(/^([\.\/#]+) => ([\.\/#]+)$/);
       if (match == null)
         throw new Error(`Invalid data in line ${index + 1}`);
