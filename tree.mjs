@@ -392,8 +392,12 @@ export const years = [
 
   {
     name: "2018",
-    days: [],
-    disabled: true
+    days: [
+      {
+        name: "Day 1: Chronal Calibration", path: "./2018/01", taskUrl: "https://adventofcode.com/2018/day/1",
+        answers: {part1: 3, part2: 2}
+      }
+    ]
   },
 
   {
