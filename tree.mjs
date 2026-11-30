@@ -396,7 +396,12 @@ export const years = [
       {
         name: "Day 1: Chronal Calibration", path: "./2018/01", taskUrl: "https://adventofcode.com/2018/day/1",
         answers: {part1: 3, part2: 2}
+      },
+      {
+        name: "Day 2: Inventory Management System", path: "./2018/02", taskUrl: "https://adventofcode.com/2018/day/2",
+        answers: {part1: 12, part2: "abcde"}
       }
+
     ]
   },
 

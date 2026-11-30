@@ -50,7 +50,7 @@ export default class  {
 
       let frequency = 0;
 
-      // Find the resulting frequency
+      // Find the resulting frequency (part 1)
       if (part == 1) {
         for (let i = 0; i < frequencyChanges.length; i++) {
           let frequencyChange = frequencyChanges[i]
@@ -60,7 +60,7 @@ export default class  {
         }
       }
       
-      // Find the first frequency that is reached twice
+      // Find the first frequency that is reached twice (part 2)
       else {
         let frequencySet = new Set();
         for (let i = 0; !frequencySet.has(frequency); i = (i + 1) % frequencyChanges.length) {
