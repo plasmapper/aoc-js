@@ -400,8 +400,11 @@ export const years = [
       {
         name: "Day 2: Inventory Management System", path: "./2018/02", taskUrl: "https://adventofcode.com/2018/day/2",
         answers: {part1: 12, part2: "abcde"}
+      },
+      {
+        name: "Day 3: No Matter How You Slice It", path: "./2018/03", taskUrl: "https://adventofcode.com/2018/day/3",
+        answers: {part1: 4, part2: 3}
       }
-
     ]
   },
 
