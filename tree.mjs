@@ -1,5 +1,14 @@
 export const years = [
   {
+    name: "2026",
+    days: [
+      {
+        name: "Day 1: Dusty Shed", path: "./2026/01", taskUrl: "https://adventofcode.com/2026/day/1",
+        answers: {part1: 186276, part2: 193050}
+      }
+    ]
+  },
+  {
     name: "2025",
     days: [
       {
