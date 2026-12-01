@@ -413,6 +413,10 @@ export const years = [
       {
         name: "Day 3: No Matter How You Slice It", path: "./2018/03", taskUrl: "https://adventofcode.com/2018/day/3",
         answers: {part1: 4, part2: 3}
+      },
+      {
+        name: "Day 4: Repose Record", path: "./2018/04", taskUrl: "https://adventofcode.com/2018/day/4",
+        answers: {part1: 240, part2: 4455}
       }
     ]
   },
