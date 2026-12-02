@@ -429,6 +429,10 @@ export const years = [
       {
         name: "Day 6: Chronal Coordinates", path: "./2018/06", taskUrl: "https://adventofcode.com/2018/day/6",
         answers: {part1: 17, part2: 16}
+      },
+      {
+        name: "Day 7: The Sum of Its Parts", path: "./2018/07", taskUrl: "https://adventofcode.com/2018/day/7",
+        answers: {part1: "CABDFE", part2: 15}
       }
     ]
   },
