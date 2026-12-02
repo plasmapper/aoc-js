@@ -425,6 +425,10 @@ export const years = [
       {
         name: "Day 5: Alchemical Reduction", path: "./2018/05", taskUrl: "https://adventofcode.com/2018/day/5",
         answers: {part1: 10, part2: 4}
+      },
+      {
+        name: "Day 6: Chronal Coordinates", path: "./2018/06", taskUrl: "https://adventofcode.com/2018/day/6",
+        answers: {part1: 17, part2: 16}
       }
     ]
   },
