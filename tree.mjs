@@ -445,6 +445,10 @@ export const years = [
       {
         name: "Day 10: The Stars Align ", path: "./2018/10", taskUrl: "https://adventofcode.com/2018/day/10",
         answers: {part2: 3}
+      },
+      {
+        name: "Day 11: Chronal Charge ", path: "./2018/11", taskUrl: "https://adventofcode.com/2018/day/11",
+        answers: {part1: "33,45", part2: "90,269,16"}
       }
     ]
   },
