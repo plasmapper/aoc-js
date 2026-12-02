@@ -5,6 +5,10 @@ export const years = [
       {
         name: "Day 1: Dusty Shed", path: "./2026/01", taskUrl: "https://adventofcode.com/2026/day/1",
         answers: {part1: 186276, part2: 193050}
+      },
+      {
+        name: "Day 2: Fulminating Farmland", path: "./2026/02", taskUrl: "https://adventofcode.com/2026/day/2",
+        answers: {part1: 16, part2: 25}
       }
     ]
   },
