@@ -421,6 +421,10 @@ export const years = [
       {
         name: "Day 4: Repose Record", path: "./2018/04", taskUrl: "https://adventofcode.com/2018/day/4",
         answers: {part1: 240, part2: 4455}
+      },
+      {
+        name: "Day 5: Alchemical Reduction", path: "./2018/05", taskUrl: "https://adventofcode.com/2018/day/5",
+        answers: {part1: 10, part2: 4}
       }
     ]
   },
