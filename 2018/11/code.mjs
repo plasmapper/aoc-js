@@ -74,25 +74,31 @@ export default class {
       let maxTotalPowerSize = 1;
       let maxTotalPowerSquareIsNotUnique = false;
 
-      // Map with a total power for a previous size square
-      let squareTotalPowerMap = [];
-      for (let y = 0; y < mapHeight; y++)
+      // Maps with a total power for a previous size square, vertical line ((x, y) to (x, y+prevSize-1)) and horizontal line ((x, y) to (x+prevSize-2, y) or 0 for prevSize = 1)
+      let squareTotalPowerMap = [], verticalLineTotalPowerMap = [], horizontalLineTotalPowerMap = [];
+      for (let y = 0; y < mapHeight; y++) {
         squareTotalPowerMap.push(new Array(mapWidth).fill(0));
+        verticalLineTotalPowerMap.push(new Array(mapWidth).fill(0));
+        horizontalLineTotalPowerMap.push(new Array(mapWidth).fill(0));
+      }
 
       for (let size of squareSizes) {
         for (let x = 1; x <= mapSize - size + 1; x++) {
           for (let y = 1; y <= mapSize - size + 1; y++) {
-            let totalPower;
-            if (size == 1)
+            let totalPower, verticalLineTotalPower, horizontalLineTotalPower;
+            if (size == 1) {
               totalPower = pixelMap.image[y][x] - 1 + minPowerLevel;
+              verticalLineTotalPower = totalPower;
+              horizontalLineTotalPower = 0;
+            }
             else {
-              totalPower = squareTotalPowerMap[y][x];
-              for (let i = 0; i < size; i++) {
-                totalPower += pixelMap.image[y + size - 1][x + i] - 1 + minPowerLevel;
-                totalPower += pixelMap.image[y + i][x + size - 1] - 1 + minPowerLevel;
-              }
+              verticalLineTotalPower = verticalLineTotalPowerMap[y][x + size - 1] + (pixelMap.image[y + size - 1][x + size - 1] - 1 + minPowerLevel);
+              horizontalLineTotalPower = horizontalLineTotalPowerMap[y + size - 1][x] + (pixelMap.image[y + size - 1][x + size - 2] - 1 + minPowerLevel);
+              totalPower = squareTotalPowerMap[y][x] + verticalLineTotalPower + horizontalLineTotalPower;
             }
             squareTotalPowerMap[y][x] = totalPower;
+            verticalLineTotalPowerMap[y][x + size - 1] = verticalLineTotalPower;
+            horizontalLineTotalPowerMap[y + size - 1][x] = horizontalLineTotalPower;
 
             if (part == 2 || size == 3) {
               if (totalPower == maxTotalPower)
