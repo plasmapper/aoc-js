@@ -119,7 +119,7 @@ export default class  {
             visConsoleLine.classList.add("highlighted");
           }
           else
-            visConsole.addLine("Prize can not be reached.");
+            visConsole.addLine("Prize cannot be reached.");
 
 
           visConsole.addLine();

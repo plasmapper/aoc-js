@@ -149,7 +149,7 @@ class Monkey {
 
     if (this.number == null) {
       if (this.operand1 == null || this.operand2 == null || this.operator == null)
-        throw new Error(`Monkey ${this.name} number can not be calculated`)
+        throw new Error(`Monkey ${this.name} number cannot be calculated`)
 
       operationStrings.push(...this.operand1.calculate());
       operationStrings.push(...this.operand2.calculate());
@@ -179,7 +179,7 @@ class Monkey {
 
     if (this.number == null) {
       if (this.parent == null || this.parent.operand1 == null || this.parent.operand2 == null || this.parent.operator == null)
-        throw new Error(`Monkey ${this.name} number can not be calculated`);
+        throw new Error(`Monkey ${this.name} number cannot be calculated`);
 
       let sibling = this == this.parent.operand1 ? this.parent.operand2 : this.parent.operand1;
       let thisIsLeftOperand = this == this.parent.operand1;

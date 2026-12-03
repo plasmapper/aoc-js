@@ -54,7 +54,7 @@ export default class  {
           for (let i = bytes.length - 1; i >= 0; i--) {
             if (bytes[i] >= 26) {
               if (i == 0)
-                throw new Error("Password can not be increased");
+                throw new Error("Password cannot be increased");
               bytes[i - 1]++;
               bytes[i] -= 26;
             }

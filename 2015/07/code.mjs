@@ -158,7 +158,7 @@ class Wire {
   calculateValue() {
     if (this.value == undefined) {
       if (this.source == null)
-        throw new Error(`Wire ${this.name} value can not be calculated`);
+        throw new Error(`Wire ${this.name} value cannot be calculated`);
       this.value = this.source.calculateOutputValue();
     }
     return this.value;

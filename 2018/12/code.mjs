@@ -18,7 +18,7 @@ export default class  {
    * @returns {{
    * initialState: string,
    * notesWithPlant: string[]
-   * }} Patterns and designs.
+   * }} Initial state and notes with plants.
    */
  parse(input) {
   let consoleLine = this.solConsole.addLine("Parsing...");
@@ -99,8 +99,8 @@ export default class  {
           if (visualization) {
             visConsole.addLine();
             visConsole.addLine(`Generation ${generation} has the same state as the generation ${previousGeneration}.`)
-            visConsole.addLine(`Generation ${previousGeneration} first tree number is ${previousStartNumber}.`)
-            visConsole.addLine(`Generation ${generation} first tree number is ${startNumber}.`)
+            visConsole.addLine(`Generation ${previousGeneration} first plant number is ${previousStartNumber}.`)
+            visConsole.addLine(`Generation ${generation} first plant number is ${startNumber}.`)
           }
          
           let numberOfGenerationCyclesToAdd = Math.floor((numberOfGenerations - generation) / (generation - previousGeneration));
@@ -108,7 +108,7 @@ export default class  {
           generation += (generation - previousGeneration) * numberOfGenerationCyclesToAdd;
 
           if (visualization) {
-            visConsole.addLine(`Generation ${generation} will have the same state with the first tree number being ${startNumber}.`)
+            visConsole.addLine(`Generation ${generation} will have the same state with the first plant number being ${startNumber}.`)
             visConsole.addLine();
           }
         }
@@ -119,7 +119,7 @@ export default class  {
         sumOfNumbers = state.split("").reduce((acc, e, i) => acc + (e == "#" ? startNumber + i : 0), 0);
         
         if (visualization)
-          visConsole.addLine(`Generation ${generation} sum of tree numbers: ${sumOfNumbers}.`)
+          visConsole.addLine(`Generation ${generation} sum of plant numbers: ${sumOfNumbers}.`)
       }
 
       return sumOfNumbers;
