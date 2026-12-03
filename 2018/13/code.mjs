@@ -42,54 +42,56 @@ export default class {
     let map = [];
     let carts = [];
     input.split(/\r?\n/).map((line, y, lines) => {
-      if (line.length != lines[0].length)
+      if (line.length != lines[0].length && !(y == lines.length - 1 && line.length == 0))
         throw new Error(`Invalid length of line ${y + 1}`);
-      if (!/^[\-\|\\\/\+\s><^v]+$/.test(line))
-        throw new Error(`Invalid data in line ${y + 1}`);
-
-      for (let i = 0; i < mapScale; i++)
-        map.push([]);
-
-      line.split("").forEach((e, x) => {
-        let cartX = x * mapScale + Math.floor(mapScale / 2);
-        let cartY = y * mapScale + Math.floor(mapScale / 2);
-
-        if (e == ">") {
-          carts.push(new Cart(new Vector2D(cartX, cartY), directions.findIndex(e => e.equals(new Vector2D(1, 0)))));
-          e = "-";
-        }
-        else if (e == "<") {
-          carts.push(new Cart(new Vector2D(cartX, cartY), directions.findIndex(e => e.equals(new Vector2D(-1, 0)))));
-          e = "-";
-        }
-        else if (e == "^") {
-          carts.push(new Cart(new Vector2D(cartX, cartY), directions.findIndex(e => e.equals(new Vector2D(0, -1)))));
-          e = "|";
-        }
-        else if (e == "v") {
-          carts.push(new Cart(new Vector2D(cartX, cartY), directions.findIndex(e => e.equals(new Vector2D(0, 1)))));
-          e = "|";
-        }
-        
-        let trackSegment;
-        if (e == "\\") {
-          if (x > 0 && (line[x - 1] == "-" || line[x - 1] == "+" || line[x - 1] == "<" || line[x - 1] == ">"))
-            trackSegment = trackSegments["-\\"];
-          else
-            trackSegment = trackSegments["\\-"];
-        }
-        else if (e == "/") {
-          if (x > 0 && (line[x - 1] == "-" || line[x - 1] == "+" || line[x - 1] == "<" || line[x - 1] == ">"))
-            trackSegment = trackSegments["-/"];
-          else
-            trackSegment = trackSegments["/-"];
-        }
-        else
-          trackSegment = trackSegments[e];
+      if (line.length != 0) {
+        if (!/^[\-\|\\\/\+\s><^v]+$/.test(line))
+          throw new Error(`Invalid data in line ${y + 1}`);
 
         for (let i = 0; i < mapScale; i++)
-          map[y * mapScale + i].push(...trackSegment[i].map(e => e ? trackColorIndex : 0)); 
-      });
+          map.push([]);
+
+        line.split("").forEach((e, x) => {
+          let cartX = x * mapScale + Math.floor(mapScale / 2);
+          let cartY = y * mapScale + Math.floor(mapScale / 2);
+
+          if (e == ">") {
+            carts.push(new Cart(new Vector2D(cartX, cartY), directions.findIndex(e => e.equals(new Vector2D(1, 0)))));
+            e = "-";
+          }
+          else if (e == "<") {
+            carts.push(new Cart(new Vector2D(cartX, cartY), directions.findIndex(e => e.equals(new Vector2D(-1, 0)))));
+            e = "-";
+          }
+          else if (e == "^") {
+            carts.push(new Cart(new Vector2D(cartX, cartY), directions.findIndex(e => e.equals(new Vector2D(0, -1)))));
+            e = "|";
+          }
+          else if (e == "v") {
+            carts.push(new Cart(new Vector2D(cartX, cartY), directions.findIndex(e => e.equals(new Vector2D(0, 1)))));
+            e = "|";
+          }
+          
+          let trackSegment;
+          if (e == "\\") {
+            if (x > 0 && (line[x - 1] == "-" || line[x - 1] == "+" || line[x - 1] == "<" || line[x - 1] == ">"))
+              trackSegment = trackSegments["-\\"];
+            else
+              trackSegment = trackSegments["\\-"];
+          }
+          else if (e == "/") {
+            if (x > 0 && (line[x - 1] == "-" || line[x - 1] == "+" || line[x - 1] == "<" || line[x - 1] == ">"))
+              trackSegment = trackSegments["-/"];
+            else
+              trackSegment = trackSegments["/-"];
+          }
+          else
+            trackSegment = trackSegments[e];
+
+          for (let i = 0; i < mapScale; i++)
+            map[y * mapScale + i].push(...trackSegment[i].map(e => e ? trackColorIndex : 0)); 
+        });
+      }
     });
 
     consoleLine.innerHTML += " done.";
