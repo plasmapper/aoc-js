@@ -455,8 +455,12 @@ export const years = [
         answers: {part1: "33,45", part2: "90,269,16"}
       },
       {
-        name: "Day 12: Subterranean Sustainability ", path: "./2018/12", taskUrl: "https://adventofcode.com/2018/day/12",
+        name: "Day 12: Subterranean Sustainability", path: "./2018/12", taskUrl: "https://adventofcode.com/2018/day/12",
         answers: {part1: 325}
+      },
+      {
+        name: "Day 13: Mine Cart Madness", path: "./2018/13", taskUrl: "https://adventofcode.com/2018/day/13",
+        answers: {part1: "2,0", part2: "6,4"}
       }
     ]
   },
