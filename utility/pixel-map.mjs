@@ -1,3 +1,5 @@
+import { Vector2D } from "./vector.mjs"
+
 /**
  * Pixel map visualization class.
  */
@@ -135,5 +137,33 @@ export class PixelMap {
         x = x1;
       }
     }
+  }
+
+  /**
+   * Draws a line using one color index or another map as a source of color indexes for specific coordinates.
+   * @param {Vector2D} from Start coordinates.
+   * @param {Vector2D} to End coordinates.
+   * @param {number|number[][]} colorIndexOrMap Color index or another map as a source of color indexes.
+   */
+  drawLine(from, to, colorIndexOrMap) {
+    let x1 = from.x, y1 = from.y, x2 = to.x, y2 = to.y;
+    let xSign = Math.sign(x2 - x1), ySign = Math.sign(y2 - y1);
+
+    let points = [];
+    if (x1 == x2)
+      points = new Array((y2 - y1) * ySign + 1).fill(0).map((e, i) => new Vector2D(x1, y1 + i * ySign));
+    else {
+      if ((x2 - x1) * xSign >= (y2 - y1) * ySign) {
+        let k = (y2 - y1) / (x2 - x1) * xSign;
+        points = new Array((x2 - x1) * xSign + 1).fill(0).map((e, i) => new Vector2D(x1 + i * xSign, y1 + Math.round(k * i)));
+      }
+      else {
+        let k = (x2 - x1) / (y2 - y1) * ySign;
+        points = new Array((y2 - y1) * ySign + 1).fill(0).map((e, i) => new Vector2D(x1 + Math.round(k * i), y1 + i * ySign));
+      }
+    }
+
+    for (let point of points)
+      this.drawPixel(point.x, point.y, Array.isArray(colorIndexOrMap) ? colorIndexOrMap[point.y][point.x] : colorIndexOrMap)
   }
 }

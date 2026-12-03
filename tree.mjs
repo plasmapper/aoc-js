@@ -9,6 +9,10 @@ export const years = [
       {
         name: "Day 2: Fulminating Farmland", path: "./2026/02", taskUrl: "https://adventofcode.com/2026/day/2",
         answers: {part1: 16, part2: 25}
+      },
+      {
+        name: "Day 3: Foggy Forest", path: "./2026/03", taskUrl: "https://adventofcode.com/2026/day/3",
+        answers: {part1: 5, part2: 6}
       }
     ]
   },
