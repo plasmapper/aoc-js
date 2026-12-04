@@ -465,6 +465,10 @@ export const years = [
       {
         name: "Day 13: Mine Cart Madness", path: "./2018/13", taskUrl: "https://adventofcode.com/2018/day/13",
         answers: {part1: "2,0", part2: "6,4"}
+      },
+      {
+        name: "Day 14: Chocolate Charts", path: "./2018/14", taskUrl: "https://adventofcode.com/2018/day/14",
+        answers: {part1: "5158916779", part2: 13}
       }
     ]
   },

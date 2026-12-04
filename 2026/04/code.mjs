@@ -68,7 +68,7 @@ export default class  {
           if (possible) {
             if (visualization) {
               visConsole.addLine(`${part == 1 ? `<span class="highlighted">${barcode}</span>` : "Single barcode"}: `
-                + `<span class="strongly-highlighted">${numberOfInstructions}</span> instruction${numberOfInstructions > 1 ? "s" : ""} `
+                + `<span class="strongly-highlighted">${numberOfInstructions}</span> instruction${numberOfInstructions == 1 ? "" : "s"} `
                 + `(<span class="highlighted">${instructions.join("")}</span>).`);
               visConsole.lines[visConsole.lines.length - 1].style.overflowWrap = "break-word";
             }

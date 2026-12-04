@@ -12,7 +12,7 @@ export default class  {
     this.visContainer = visContainer;
   }
   
- /**
+  /**
    * Parses the puzzle input.
    * @param {string} input Puzzle input.
    * @returns {{
@@ -20,37 +20,37 @@ export default class  {
    * notesWithPlant: string[]
    * }} Initial state and notes with plants.
    */
- parse(input) {
-  let consoleLine = this.solConsole.addLine("Parsing...");
+  parse(input) {
+    let consoleLine = this.solConsole.addLine("Parsing...");
 
-  let blocks = input.trim().split(/\r?\n\r?\n/);
-  if (blocks.length != 2)
-    throw new Error("Input structure is not valid");
+    let blocks = input.trim().split(/\r?\n\r?\n/);
+    if (blocks.length != 2)
+      throw new Error("Input structure is not valid");
 
-  let match;
-  if ((match = blocks[0].match(/^initial state: ([#\.]+)$/)) == null)
-    throw new Error("Invalid data in line 1");
-
-  let initialState = match[1];
-  let notesWithPlant = [];
-  let notesWithoutPlant = [];
-
-  blocks[1].split(/\r?\n/).forEach((line, index) => {
     let match;
-    if ((match = line.match(/^([#\.]{5}) => ([#\.])$/)) == null)
+    if ((match = blocks[0].match(/^initial state: ([#\.]+)$/)) == null)
       throw new Error("Invalid data in line 1");
-    if (notesWithPlant.indexOf(match[1]) >= 0 || notesWithoutPlant.indexOf(match[1]) >= 0)
-      throw new Error(`Duplicate entry "${match[1]}"`);
-    if (match[2] == "#")
-      notesWithPlant.push(match[1]);
-    else
-      notesWithoutPlant.push(match[1]);
-  });
 
-  consoleLine.innerHTML += " done.";
-  return { initialState, notesWithPlant };
-}
+    let initialState = match[1];
+    let notesWithPlant = [];
+    let notesWithoutPlant = [];
 
+    blocks[1].split(/\r?\n/).forEach((line, index) => {
+      let match;
+      if ((match = line.match(/^([#\.]{5}) => ([#\.])$/)) == null)
+        throw new Error("Invalid data in line 1");
+      if (notesWithPlant.indexOf(match[1]) >= 0 || notesWithoutPlant.indexOf(match[1]) >= 0)
+        throw new Error(`Duplicate entry "${match[1]}"`);
+      if (match[2] == "#")
+        notesWithPlant.push(match[1]);
+      else
+        notesWithoutPlant.push(match[1]);
+    });
+
+    consoleLine.innerHTML += " done.";
+    return { initialState, notesWithPlant };
+  }
+ 
 
   /**
    * Finds the sum of the numbers of all pots which contain a plant after 20 generations (part 1) or 50000000000 generations (part 2).
