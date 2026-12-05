@@ -63,38 +63,44 @@ export default class {
         pixelMap.draw(map);
       }
 
+      let trees = [];
+      for (let y = 0; y < mapHeight; y++) {
+        for (let x = 0; x < mapWidth; x++) {
+          if (map[y][x] != 0)
+            trees.push(new Vector2D(x, y));
+        }
+      }
+
       // Find all squares
       let numberOfSquares = 0;
-      // First corner position (top-left or the topmost in case of a rotated square)
-      for (let y0 = 0; y0 < mapHeight; y0++) {
-        for (let x0 = 0; x0 < mapWidth; x0++) {
-          if (map[y0][x0] != 0) {
-            // Shift of the next corner
-            for (let dx = 1; dx < mapWidth - x0; dx++) {
-              for (let dy = 0; dy < (part == 1 ? 1 : mapHeight - y0); dy++) {
-                if (this.isStopping)
-                  return;
+      // First corner tree (top-left or the topmost in case of a rotated square)
+      for (let ti1 = 0; ti1 < trees.length; ti1++) {
+        let x0 = trees[ti1].x, y0 = trees[ti1].y;
+        // Second corner tree
+        for (let ti2 = ti1 + 1; ti2 < trees.length && (part == 2 || trees[ti2].y == y0); ti2++) {
+          if (this.isStopping)
+            return;
 
-                let corners = [new Vector2D(x0 + dx, y0 + dy), new Vector2D(x0 + dx - dy, y0 + dy + dx), new Vector2D(x0 - dy, y0 + dx)];
-                if (corners.every(e => e.x >= 0 && e.x < mapWidth && e.y >= 0 && e.y < mapHeight && map[e.y][e.x] != 0)) {
-                  numberOfSquares++;
+          if (trees[ti2].x > x0) {
+            let dx = trees[ti2].x - x0, dy = trees[ti2].y - y0;
+            let corners = [new Vector2D(x0 + dx - dy, y0 + dy + dx), new Vector2D(x0 - dy, y0 + dx)];
+            if (corners.every(e => e.x >= 0 && e.x < mapWidth && e.y >= 0 && e.y < mapHeight && map[e.y][e.x] != 0)) {
+              numberOfSquares++;
 
-                  if (visualization) {
-                    corners = [new Vector2D(x0, y0), ...corners];
-                    pixelMap.drawLine(corners[0], corners[1], squareColorIndex);
-                    pixelMap.drawLine(corners[1], corners[2], squareColorIndex);
-                    pixelMap.drawLine(corners[2], corners[3], squareColorIndex);
-                    pixelMap.drawLine(corners[3], corners[0], squareColorIndex);
+              if (visualization) {
+                corners = [new Vector2D(x0, y0), new Vector2D(x0 + dx, y0 + dy), ...corners];
+                pixelMap.drawLine(corners[0], corners[1], squareColorIndex);
+                pixelMap.drawLine(corners[1], corners[2], squareColorIndex);
+                pixelMap.drawLine(corners[2], corners[3], squareColorIndex);
+                pixelMap.drawLine(corners[3], corners[0], squareColorIndex);
 
-                    solConsoleLine.innerHTML = `Number of squares: ${numberOfSquares}.`;
-                    await delay(1);
+                solConsoleLine.innerHTML = `Number of squares: ${numberOfSquares}.`;
+                await delay(1);
 
-                    pixelMap.drawLine(corners[0], corners[1], map);
-                    pixelMap.drawLine(corners[1], corners[2], map);
-                    pixelMap.drawLine(corners[2], corners[3], map);
-                    pixelMap.drawLine(corners[3], corners[0], map);
-                  }
-                }
+                pixelMap.drawLine(corners[0], corners[1], map);
+                pixelMap.drawLine(corners[1], corners[2], map);
+                pixelMap.drawLine(corners[2], corners[3], map);
+                pixelMap.drawLine(corners[3], corners[0], map);
               }
             }
           }
