@@ -17,6 +17,10 @@ export const years = [
       {
         name: "Day 4: Perilous Pier", path: "./2026/04", taskUrl: "https://adventofcode.com/2026/day/4",
         answers: {part1: 31, part2: 16}
+      },
+      {
+        name: "Day 5: Rhythmic Factory", path: "./2026/05", taskUrl: "https://adventofcode.com/2026/day/5",
+        answers: {part1: 4268, part2: 35332647}
       }
     ]
   },
