@@ -50,7 +50,6 @@ export default class  {
     consoleLine.innerHTML += " done.";
     return { initialState, notesWithPlant };
   }
- 
 
   /**
    * Finds the sum of the numbers of all pots which contain a plant after 20 generations (part 1) or 50000000000 generations (part 2).
