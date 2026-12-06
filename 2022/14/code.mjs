@@ -15,7 +15,7 @@ export default class {
   /**
    * Parses the puzzle input.
    * @param {string} input Puzzle input.
-   * @returns {Vector[][]} Map structures.
+   * @returns {Vector2D[][]} Map structures.
    */
   parse(input) {
     let consoleLine = this.solConsole.addLine("Parsing...");
@@ -60,7 +60,7 @@ export default class {
 
       let startPoint = new Vector2D(500, 0);
 
-      // For part 1 expand the map one column left and wright
+      // For part 1 expand the map one column left and right
       if (part == 1) {
         mapMinX--;
         mapMaxX++;

@@ -15,7 +15,7 @@ export default class {
   /**
    * Parses the puzzle input.
    * @param {string} input Puzzle input.
-   * @returns {Vector[]} Move vectors.
+   * @returns {Vector2D[]} Move vectors.
    */
   parse(input) {
     let consoleLine = this.solConsole.addLine("Parsing...");
@@ -164,7 +164,7 @@ class Rope {
 
   /**
    * Moves the head and the rest of the rope.
-   * @param {Vector} vector Head movement vector.
+   * @param {Vector2D} vector Head movement vector.
    */
   move(vector) {
     this.knots[0].add(vector);

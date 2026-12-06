@@ -485,6 +485,10 @@ export const years = [
       {
         name: "Day 16: Chronal Classification", path: "./2018/16", taskUrl: "https://adventofcode.com/2018/day/16",
         answers: {part1: 1}
+      },
+      {
+        name: "Day 17: Reservoir Research", path: "./2018/17", taskUrl: "https://adventofcode.com/2018/day/17",
+        answers: {part1: 57, part2: 29}
       }
     ]
   },
