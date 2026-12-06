@@ -489,6 +489,10 @@ export const years = [
       {
         name: "Day 17: Reservoir Research", path: "./2018/17", taskUrl: "https://adventofcode.com/2018/day/17",
         answers: {part1: 57, part2: 29}
+      },
+      {
+        name: "Day 18: Settlers of The North Pole", path: "./2018/18", taskUrl: "https://adventofcode.com/2018/day/18",
+        answers: {part1: 1147}
       }
     ]
   },
