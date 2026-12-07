@@ -484,7 +484,7 @@ export const years = [
       },
       {
         name: "Day 15: Beverage Bandits", path: "./2018/15", taskUrl: "https://adventofcode.com/2018/day/15",
-        answers: {part1: 27730, part2: 4988}, disabled: true
+        answers: {part1: 27730, part2: 4988}
       },
       {
         name: "Day 16: Chronal Classification", path: "./2018/16", taskUrl: "https://adventofcode.com/2018/day/16",
