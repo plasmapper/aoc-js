@@ -53,7 +53,6 @@ export default class  {
    * @param {string} input Puzzle input.
    * @param {boolean} visualization Enable visualization.
    * @returns {number|string} ID of the light which is exactly in the middle of the grid (part 1) or the coordinates of the light with ID 2026 after the finding the correct orientation of the grid (part 2).
-   * @param {number} part Puzzle part.
    */
   async solve(part, input, visualization) {
     try {
