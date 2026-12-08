@@ -501,6 +501,10 @@ export const years = [
       {
         name: "Day 18: Settlers of The North Pole", path: "./2018/18", taskUrl: "https://adventofcode.com/2018/day/18",
         answers: {part1: 1147}
+      },
+      {
+        name: "Day 19: Go With The Flow", path: "./2018/19", taskUrl: "https://adventofcode.com/2018/day/19",
+        answers: {part1: 6}
       }
     ]
   },
