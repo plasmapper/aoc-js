@@ -29,6 +29,10 @@ export const years = [
       {
         name: "Day 7: Lava Flows", path: "./2026/07", taskUrl: "https://adventofcode.com/2026/day/7",
         answers: {part1: "10185,13797"}
+      },
+      {
+        name: "Day 8: Word Pass", path: "./2026/08", taskUrl: "https://adventofcode.com/2026/day/8",
+        answers: {part1: "dceacbed", part2: "edebcaac"}
       }
     ]
   },

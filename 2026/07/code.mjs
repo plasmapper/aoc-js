@@ -18,7 +18,7 @@ export default class  {
     * @returns {{
     * locationNames: string[],
     * systemCoefficients: number[][],
-    * systemConstantTerms: Vector2D[],
+    * systemConstantTerms: Vector2D[]
     * }} Location names and the coefficients and the constant terms of the system of equations for location coordinates.
     */
   parse(input) {
