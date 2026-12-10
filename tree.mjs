@@ -33,6 +33,14 @@ export const years = [
       {
         name: "Day 8: Word Pass", path: "./2026/08", taskUrl: "https://adventofcode.com/2026/day/8",
         answers: {part1: "dceacbed", part2: "edebcaac"}
+      },
+      {
+        name: "Day 9: Peaceful Parlor", path: "./2026/09", taskUrl: "https://adventofcode.com/2026/day/9",
+        answers: {part1: 1853455, part2: 2663193}, disabled: true
+      },
+      {
+        name: "Day 10: Peaceful Parlor", path: "./2026/10", taskUrl: "https://adventofcode.com/2026/day/10",
+        answers: {part1: 48384, part2: 11424}
       }
     ]
   },
