@@ -39,7 +39,7 @@ export const years = [
         answers: {part1: 1853455, part2: 2663193}, disabled: true
       },
       {
-        name: "Day 10: Peaceful Parlor", path: "./2026/10", taskUrl: "https://adventofcode.com/2026/day/10",
+        name: "Day 10: Icy Expanse", path: "./2026/10", taskUrl: "https://adventofcode.com/2026/day/10",
         answers: {part1: 48384, part2: 11424}
       }
     ]
