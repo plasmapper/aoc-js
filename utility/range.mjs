@@ -55,7 +55,7 @@ export class Range {
   /**
    * Finds parts of the range that overlap and do not overlap with the target range.
    * @param {Range} targetRange Target range.
-   * @returns {Range} Array of 3 partial ranges: left, inside and right of the target range (null if partial range does not exist).
+   * @returns {Range[]} Array of 3 partial ranges: left, inside and right of the target range (null if partial range does not exist).
    */  
   overlap(targetRange) {
     let parts = [new Range(this.from, this.to), null, null];
@@ -102,6 +102,24 @@ export class Range {
     }
     return newRanges;
   }
+
+  /**
+   * Combines integer ranges so that they are sorted by "from" and do not have overlaps.
+   * @param {Range[]} ranges Input ranges.
+   * @returns {Range[]} Output ranges.
+   */
+  static combineInteger(ranges) {
+    ranges = ranges.slice().sort((r1, r2) => r1.from < r2.from ? -1 : (r1.from > r2.from ? 1 : 0));
+    let newRanges = [ranges[0]];
+    for (let range of ranges) {
+      let lastNewRange = newRanges[newRanges.length - 1];
+      if (range.from <= lastNewRange.to + 1)
+        lastNewRange.to = range.to > lastNewRange.to ? range.to : lastNewRange.to;
+      else
+        newRanges.push(range);
+    }
+    return newRanges;
+  }  
 }
 
 /**

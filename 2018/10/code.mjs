@@ -15,24 +15,24 @@ export default class  {
     this.visContainer = visContainer;
   }
   
- /**
+  /**
    * Parses the puzzle input.
    * @param {string} input Puzzle input.
    * @returns {Point[]} Points.
    */
- parse(input) {
-  let consoleLine = this.solConsole.addLine("Parsing...");
+  parse(input) {
+    let consoleLine = this.solConsole.addLine("Parsing...");
 
-  let points = input.trim().split(/\r?\n/).map((line, index) => {
-    let match;
-    if ((match = line.match(/^position=<\s*(-?\d+),\s*(-?\d+)> velocity=<\s*(-?\d+),\s*(-?\d+)>$/)) == null)
-      throw new Error(`Invalid data in line ${index + 1}`);
-    return new Point(new Vector2D(parseInt(match[1]), parseInt(match[2])), new Vector2D(parseInt(match[3]), parseInt(match[4])));
-  });
+    let points = input.trim().split(/\r?\n/).map((line, index) => {
+      let match;
+      if ((match = line.match(/^position=<\s*(-?\d+),\s*(-?\d+)> velocity=<\s*(-?\d+),\s*(-?\d+)>$/)) == null)
+        throw new Error(`Invalid data in line ${index + 1}`);
+      return new Point(new Vector2D(parseInt(match[1]), parseInt(match[2])), new Vector2D(parseInt(match[3]), parseInt(match[4])));
+    });
 
-  consoleLine.innerHTML += " done.";
-  return points;
-}
+    consoleLine.innerHTML += " done.";
+    return points;
+  }
 
   /**
    * Visualizes the message and finds the number of seconds required for the message to appear.
