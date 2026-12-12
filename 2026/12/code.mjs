@@ -98,6 +98,11 @@ export default class  {
         throw new Error("Path not found");
       paths.sort((a, b) => a.length - b.length);
 
+      if (visualization) {
+        visConsole.addLine(`Room T is ${roomT.widths[roomT.widths.length - 1]} x ${roomT.heights[roomT.heights.length - 1]}.`);
+        visConsole.addLine(`The shortest path from any empty space in the leftmost column to any empty space in the rightmost column has ${paths[0].length - 1} steps.`);
+      }
+
       return paths[0].length - 1;
     }
     
