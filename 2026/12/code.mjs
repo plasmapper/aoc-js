@@ -80,7 +80,7 @@ export default class  {
       // Create name-object map for rooms
       let roomMap = new Map();
       rooms.forEach(e => roomMap.set(e.name, e));
-      rooms.forEach(e => e.referenceMaps = roomMap);
+      rooms.forEach(e => e.referenceRooms = roomMap);
 
       // Find paths in rooms deployed in mundane mode
       rooms.forEach(e => e.findMundanePaths());
@@ -160,10 +160,10 @@ class Room {
      */
     this.mundaneImage = mundaneImage;
     /**
-     * Reference maps.
-     * @type {Map<string, number>}
+     * Reference rooms.
+     * @type {Map<string, Room>}
      */
-    this.referenceMaps = new Map();
+    this.referenceRooms = new Map();
     /**
      * Paths (for mundane and then recursive deployments).
      * @type {Path[][]}
@@ -209,32 +209,49 @@ class Room {
    * Finds the paths in the next recursive deployment of the room and adds them to this.paths.
    */
   findRecursivePaths() {
+    // Calculate the width and height of the recursive deployment of the room
     this.widths.push(this.widths[this.widths.length - 1] * this.widths[0]);
     this.heights.push(this.heights[this.heights.length - 1] * this.heights[0]);
 
-    // Create an array of path segments from previous deployments of referenced rooms
-    let pathSegments = [];
-    for (let x = 0; x < this.widths[0]; x++) {
-      for (let y = 0; y < this.heights[0]; y++) {
-        let subMap = this.referenceMaps.get(this.recursiveImage[y][x]);
-        let cornerPoint = new Vector2D(x * this.widths[this.widths.length - 2], y * this.heights[this.heights.length - 2]);
-        pathSegments.push(...subMap.paths[this.paths.length - 1].map(path => new Path(path.points.map(point => point.clone().add(cornerPoint)), path.length)));
-      }
+    let directions = [new Vector2D(0, -1), new Vector2D(1, 0), new Vector2D(0, 1), new Vector2D(-1, 0)];
+    // Create an array of border points
+    let borderPoints = [];
+    for (let x = 0; x < this.widths[0]; x++)
+      borderPoints.push(new Vector2D(x, 0), new Vector2D(x, this.heights[0] - 1));
+    for (let y = 0; y < this.heights[0]; y++)
+      borderPoints.push(new Vector2D(0, y), new Vector2D(this.widths[0] - 1, y));
+
+    // Find paths that start at the border of the room
+    let paths = [];
+    for (let borderPoint of borderPoints) {
+      let subRoom = this.referenceRooms.get(this.recursiveImage[borderPoint.y][borderPoint.x]);
+      let cornerPoint = new Vector2D(borderPoint.x * this.widths[this.widths.length - 2], borderPoint.y * this.heights[this.heights.length - 2]);
+      paths.push(...subRoom.paths[this.paths.length - 1].map(path => new Path(path.points.map(point => point.clone().add(cornerPoint)), path.length))
+        .filter(e => e.points[0].x == 0 || e.points[0].y == 0 || e.points[0].x == this.widths[this.widths.length - 1] - 1 || e.points[0].y == this.heights[this.heights.length - 1] - 1));
     }
 
-    let resultPaths = [];
-    // Find path segments that start at the border of the room
-    let paths = pathSegments.filter(e => e.points[0].x == 0 || e.points[0].y == 0
-      || e.points[0].x == this.widths[this.widths.length - 1] - 1 || e.points[0].y == this.heights[this.heights.length - 1] - 1);
     // Find all paths that go from one border to another
+    let resultPaths = [];
     while (paths.length) {
       let newPaths = [];
       for (let path of paths) {
-        // On each step find path segmnts that can continue the current path
-        for (let pathSegment of pathSegments.filter(e => e.points[0].clone().subtract(path.points[path.points.length - 1]).manhattanLength() == 1)
+        // Find path segments in the neighbor sub rooms
+        let lastPoint = path.points[path.points.length - 1];
+        let subRoomLocation = new Vector2D(Math.floor(lastPoint.x / this.widths[this.widths.length - 2]),
+          Math.floor(lastPoint.y / this.heights[this.heights.length - 2]));
+        let neighborSubRoomLocations = directions.map(e => e.clone().add(subRoomLocation)).filter(e => e.x >= 0 && e.y >= 0 && e.x < this.widths[0] && e.y < this.heights[0]);
+        let neighborPathSegments = [];
+        for (let neighborSubRoomLocation of neighborSubRoomLocations) {
+          let cornerPoint = new Vector2D(neighborSubRoomLocation.x * this.widths[this.widths.length - 2], neighborSubRoomLocation.y * this.heights[this.heights.length - 2]);
+          neighborPathSegments.push(...this.referenceRooms.get(this.recursiveImage[neighborSubRoomLocation.y][neighborSubRoomLocation.x]).paths[this.paths.length - 1]
+            .map(path => new Path(path.points.map(point => point.clone().add(cornerPoint)), path.length)));
+        }
+
+        // Create new paths with the neighbor path segments
+        for (let pathSegment of neighborPathSegments.filter(e => e.points[0].clone().subtract(lastPoint).manhattanLength() == 1)
             .filter(ps => path.points.find(p => p.equals(ps.points[1])) == undefined)) {
           let newPath = new Path([...path.points, ...pathSegment.points], path.length + pathSegment.length);
-          let lastPoint = newPath.points[newPath.points.length - 1];
+          lastPoint = newPath.points[newPath.points.length - 1];
           if (lastPoint.x == 0 || lastPoint.y == 0 || lastPoint.x == this.widths[this.widths.length - 1] - 1 || lastPoint.y == this.heights[this.heights.length - 1] - 1) {
             let resultPath = new Path([path.points[0], lastPoint], newPath.length);
             let existingResultPathIndex = resultPaths.findIndex(e => e.points[0].equals(path.points[0]) && e.points[1].equals(path.points[1]));
