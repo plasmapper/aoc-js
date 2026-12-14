@@ -122,7 +122,7 @@ export default class {
         else {
           // Use priority queue to prioritize states with min maxDistance (max distance from the robot to the shelter) + number of instructions (to get to the state)
           let stateQueue = new PriorityQueue();
-          stateQueue.enqueue(new State(map.robots, []), map.robots.reduce((acc, e) => Math.max(acc, distanceMap[e.y][e.x]), 0));
+          stateQueue.enqueue(new State(map.robots, null, 0), map.robots.reduce((acc, e) => Math.max(acc, distanceMap[e.y][e.x]), 0));
           // Use state map to keep track of known states and the (maxDistance + number of instructions) for that state
           let stateMap = new Map();
           stateMap.set(map.robots.map(e => `${e.x},${e.y}`).join(","), map.robots.reduce((acc, e) => Math.max(acc, distanceMap[e.y][e.x]), 0));
@@ -134,16 +134,16 @@ export default class {
             for (let direction of directions) {
               // Create a new state for every possible movement direction
               let newState = new State(state.robots.map(e => e.clone().add(direction)).map((e, i) => map.image[e.y][e.x] == 0 ? e : state.robots[i]),
-                [...state.instructions, direction]);
+                state, state.numberOfSteps + 1);
               let newStateString = newState.robots.map(e => `${e.x},${e.y}`).join(",");
               let maxDistance = newState.robots.reduce((acc, e) => Math.max(acc, distanceMap[e.y][e.x]), 0);
 
               let stateMapEntryValue = stateMap.get(newStateString);
-              if (stateMapEntryValue == undefined || stateMapEntryValue > maxDistance + newState.instructions.length) {
-                stateMap.set(newStateString, maxDistance + newState.instructions.length);
+              if (stateMapEntryValue == undefined || stateMapEntryValue > maxDistance + newState.numberOfSteps) {
+                stateMap.set(newStateString, maxDistance + newState.numberOfSteps);
                 if (maxDistance == 0)
                   resultState = newState;
-                stateQueue.enqueue(newState, maxDistance + newState.instructions.length);
+                stateQueue.enqueue(newState, maxDistance + newState.numberOfSteps);
               }
             }
           }
@@ -152,23 +152,25 @@ export default class {
             throw new Error("Solution not found");
 
           if (visualization) {
-            for (let instruction of resultState.instructions) {
+            let states = [];
+            for (let state = resultState; state != null; states.push(state), state = state.previousState);
+            states.reverse();
+
+            for (let state of states) {
               if (this.isStopping)
                 return;
 
               for (let i = 0; i < map.robots.length; i++) {
                 pixelMap.drawPixel(map.robots[i].x, map.robots[i].y, map.shelters.find(e => e.equals(map.robots[i])) != undefined ? shelterColorIndex : 0);
-                let newPosition = map.robots[i].clone().add(instruction);
-                if (map.image[newPosition.y][newPosition.x] != crystalColorIndex)
-                  map.robots[i] = newPosition;
-                pixelMap.drawPixel(map.robots[i].x, map.robots[i].y, robotColorIndex);
+                pixelMap.drawPixel(state.robots[i].x, state.robots[i].y, robotColorIndex);
               }
+              map.robots = state.robots;
               
               await(delay(10));
             }
           }
 
-          numberOfStepsToShelter = resultState.instructions.length;
+          numberOfStepsToShelter = resultState.numberOfSteps;
         }
 
         result *= numberOfStepsToShelter;
@@ -236,18 +238,24 @@ class RegionMap {
 class State {
   /**
    * @param {Vector2D[]} robots Robot.
-   * @param {Vector2D[]} instructions Instructions to get to this state.
+   * @param {State} previousState Previous state.
+   * @param {number} numberOfSteps Number of steps required to reach this state.
    */
-  constructor(robots, instructions) {
+  constructor(robots, previousState, numberOfSteps) {
     /**
      * Robots.
      * @type {Vector2D[]}
      */
     this.robots = robots;
     /**
-     * Instructions to get to this state.
-     * @type {Vector2D[]}
+     * Previous state.
+     * @type {State}
      */
-    this.instructions = instructions;
+    this.previousState = previousState;
+    /**
+     * Number of steps required to reach this state.
+     * @type {number}
+     */
+    this.numberOfSteps = numberOfSteps;
   }
 }
