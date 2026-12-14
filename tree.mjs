@@ -36,7 +36,7 @@ export const years = [
       },
       {
         name: "Day 9: Peaceful Parlor", path: "./2026/09", taskUrl: "https://adventofcode.com/2026/day/9",
-        answers: {part1: 1853455, part2: 2663193}, disabled: true
+        answers: {part1: 1853455, part2: 2663193}
       },
       {
         name: "Day 10: Icy Expanse", path: "./2026/10", taskUrl: "https://adventofcode.com/2026/day/10",

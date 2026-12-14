@@ -152,7 +152,6 @@ export default class {
             throw new Error("Solution not found");
 
           if (visualization) {
-              console.log(resultState.instructions)
             for (let instruction of resultState.instructions) {
               if (this.isStopping)
                 return;
