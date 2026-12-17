@@ -52,6 +52,7 @@ export const years = [
       }
     ]
   },
+
   {
     name: "2025",
     days: [
@@ -521,6 +522,10 @@ export const years = [
       {
         name: "Day 19: Go With The Flow", path: "./2018/19", taskUrl: "https://adventofcode.com/2018/day/19",
         answers: {part1: 6}
+      },
+      {
+        name: "Day 20: A Regular Map", path: "./2018/20", taskUrl: "https://adventofcode.com/2018/day/20",
+        answers: {part1: 31, part2: 0}
       }
     ]
   },

@@ -218,6 +218,9 @@ class Sample {
   }  
 }
 
+/**
+ * Puzzle instruction class.
+ */
 class Instruction {
   /**
    * @param {string} opcode Opcode.
