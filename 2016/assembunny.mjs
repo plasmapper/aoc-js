@@ -10,7 +10,7 @@ export class Assembunny {
     this.instructions = [];
     /**
      * Registers (a, b, c, d).
-     * @type {Object<string, number>}
+     * @type {object<string, number>}
      */
     this.registers = {a: 0, b: 0, c: 0, d: 0};
   }

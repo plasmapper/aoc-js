@@ -526,6 +526,10 @@ export const years = [
       {
         name: "Day 20: A Regular Map", path: "./2018/20", taskUrl: "https://adventofcode.com/2018/day/20",
         answers: {part1: 31, part2: 0}
+      },
+      {
+        name: "Day 21: Chronal Conversion", path: "./2018/21", taskUrl: "https://adventofcode.com/2018/day/21",
+        answers: {}
       }
     ]
   },

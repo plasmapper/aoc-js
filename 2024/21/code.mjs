@@ -136,7 +136,7 @@ export default class  {
 
   /**
    * Finds robot commands to move between keys on the keypad.
-   * @param {Object<string, Vector2D>} keyPad Keypad.
+   * @param {object<string, Vector2D>} keyPad Keypad.
    * @param {string} from From key.
    * @param {string} to To key. 
    * @returns {string[]} Commands.
