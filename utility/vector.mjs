@@ -248,4 +248,12 @@ export class Vector3D {
   cross(vector) {
     return new Vector3D(this.y * vector.z - this.z * vector.y, this.z * vector.x - this.x * vector.z, this.x * vector.y - this.y * vector.x);
   }
+
+  /**
+   * Calculates the Manhattan length of the vector (|x| + |y| + |z|).
+   * @returns {number} Manhattan length of the vector.
+   */
+  manhattanLength() {
+    return Math.abs(this.x) + Math.abs(this.y) + Math.abs(this.z);
+  }  
 }

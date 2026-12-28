@@ -534,6 +534,10 @@ export const years = [
       {
         name: "Day 22: Mode Maze", path: "./2018/22", taskUrl: "https://adventofcode.com/2018/day/22",
         answers: {part1: 114, part2: 45}
+      },
+      {
+        name: "Day 23: Experimental Emergency Teleportation", path: "./2018/23", taskUrl: "https://adventofcode.com/2018/day/23",
+        answers: {part1: 6, part2: 36}
       }
     ]
   },

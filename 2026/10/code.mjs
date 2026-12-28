@@ -128,7 +128,7 @@ export default class {
           stateMap.set(map.robots.map(e => `${e.x},${e.y}`).join(","), map.robots.reduce((acc, e) => Math.max(acc, distanceMap[e.y][e.x]), 0));
 
           let resultState;
-          for (let i = 0; stateQueue.getSize() && resultState == undefined; i++) {
+          while (stateQueue.getSize() && resultState == undefined) {
             // Dequeue state
             let state = stateQueue.dequeue();
             for (let direction of directions) {
