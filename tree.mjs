@@ -538,6 +538,10 @@ export const years = [
       {
         name: "Day 23: Experimental Emergency Teleportation", path: "./2018/23", taskUrl: "https://adventofcode.com/2018/day/23",
         answers: {part1: 6, part2: 36}
+      },
+      {
+        name: "Day 24: Immune System Simulator 20XX", path: "./2018/24", taskUrl: "https://adventofcode.com/2018/day/24",
+        answers: {part1: 5216, part2: 51}
       }
     ]
   },
