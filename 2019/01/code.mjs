@@ -21,7 +21,7 @@ export default class  {
     let consoleLine = this.solConsole.addLine("Parsing...");
 
     let moduleMasses = input.trim().split(/\r?\n/).map((line, index) => {
-    if (isNaN(line))
+      if (isNaN(line))
         throw new Error(`Invalid data in line ${index + 1}`);
       return parseInt(line);
     });

@@ -444,7 +444,11 @@ export const years = [
       {
         name: "Day 1: The Tyranny of the Rocket Equation", path: "./2019/01", taskUrl: "https://adventofcode.com/2019/day/1",
         answers: {part1: 34241, part2: 51316}
-      }      
+      },
+      {
+        name: "Day 2: 1202 Program Alarm", path: "./2019/02", taskUrl: "https://adventofcode.com/2019/day/2",
+        answers: {part1: 3500}
+      }
     ],
   },
 
