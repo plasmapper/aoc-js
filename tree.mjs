@@ -460,6 +460,10 @@ export const years = [
       {
         name: "Day 5: Sunny with a Chance of Asteroids", path: "./2019/05", taskUrl: "https://adventofcode.com/2019/day/5",
         answers: {part1: 1, part2: 5}
+      },
+      {
+        name: "Day 6: Universal Orbit Map", path: "./2019/06", taskUrl: "https://adventofcode.com/2019/day/6",
+        answers: {part1: 54, part2: 4}
       }
     ],
   },
