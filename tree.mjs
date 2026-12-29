@@ -452,6 +452,10 @@ export const years = [
       {
         name: "Day 3: Crossed Wires", path: "./2019/03", taskUrl: "https://adventofcode.com/2019/day/3",
         answers: {part1: 6, part2: 30}
+      },
+      {
+        name: "Day 4: Secure Container", path: "./2019/04", taskUrl: "https://adventofcode.com/2019/day/4",
+        answers: {part1: 2919, part2: 2046}
       }
     ],
   },
