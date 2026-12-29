@@ -66,6 +66,7 @@ export default class  {
         for (noun = 0; noun <= 99 && (noun == 0 || error || intcode.memory[0] != requiredOutput); noun++) {
           for (verb = 0; verb <= 99 && (verb == 0 || error || intcode.memory[0] != requiredOutput); verb++) {
             intcode.memory = initialMemory.slice();
+            intcode.instructionPointer = 0;
             intcode.memory[1] = noun;
             intcode.memory[2] = verb;
             error = false;
@@ -87,8 +88,10 @@ export default class  {
           visConsole.addLine(`Noun: <span class="strongly-highlighted">${noun}</span>, verb: <span class="strongly-highlighted">${verb}</span>`)
       }
 
-      if (visualization)
-        visConsole.addLine(`Memory:<br><span class="highlighted">${intcode.memory[0]}</span>${intcode.memory.length > 1 ? `, ${intcode.memory.slice(1).join(", ")}` : ""}`);
+      if (visualization) {
+        visConsole.addLine("Memory:");
+        visConsole.addLine(`<span class="highlighted">${intcode.memory[0]}</span>${intcode.memory.length > 1 ? `, ${intcode.memory.slice(1).join(", ")}` : ""}`);
+      }
 
       return part == 1 ? intcode.memory[0] : 100 * noun + verb;
     }
