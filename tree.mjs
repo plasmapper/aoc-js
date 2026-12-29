@@ -440,8 +440,12 @@ export const years = [
 
   {
     name: "2019",
-    days: [],
-    disabled: true
+    days: [
+      {
+        name: "Day 1: The Tyranny of the Rocket Equation", path: "./2019/01", taskUrl: "https://adventofcode.com/2019/day/1",
+        answers: {part1: 34241, part2: 51316}
+      }      
+    ],
   },
 
   {
