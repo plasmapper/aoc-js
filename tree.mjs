@@ -542,6 +542,10 @@ export const years = [
       {
         name: "Day 24: Immune System Simulator 20XX", path: "./2018/24", taskUrl: "https://adventofcode.com/2018/day/24",
         answers: {part1: 5216, part2: 51}
+      },
+      {
+        name: "Day 25: Four-Dimensional Adventure", path: "./2018/25", taskUrl: "https://adventofcode.com/2018/day/25",
+        answers: {part1: 3}
       }
     ]
   },
