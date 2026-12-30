@@ -3,14 +3,19 @@
  */
 export class Intcode {
   /**
-   * @param {number[]} memory 
+   * @param {number[]} initialMemory Initial memory.
    */
-  constructor(memory) {
+  constructor(initialMemory) {
+    /**
+     * Initial memory.
+     * @type {number[]}
+     */
+    this.initialMemory = initialMemory;
     /**
      * Memory.
      * @type {number[]}
      */
-    this.memory = memory;
+    this.memory = initialMemory.slice();
     /**
      * Instruction pointer.
      * @type {number}
@@ -26,15 +31,58 @@ export class Intcode {
      * @type {number[]}
      */
     this.output = [];
+    /**
+     * State.
+     * @type {IntcodeState}
+     */
+    this.state = IntcodeState.RESET;
+    /**
+     * Pause predicate.
+     * @type {function():boolean}
+     */
+    this.pausePredicate = () => false;
   }
+
+  /**
+   * Resets the Intcode to initial memory, instruction pointer 0 and empty input and output.
+   */
+  reset() {
+    this.memory = this.initialMemory.slice();
+    this.instructionPointer = 0;
+    this.input = [];
+    this.output = [];
+    this.state = IntcodeState.RESET;
+  }
+
+  /**
+   * Clones the Intcode.
+   * @returns {Intcode} Copy of the Intcode.
+   */
+  clone() {
+    let newIntcode = new Intcode(this.initialMemory.slice());
+    newIntcode.memory = this.memory.slice();
+    newIntcode.instructionPointer = this.instructionPointer;
+    newIntcode.input = this.input.slice();
+    newIntcode.output = this.output.slice();
+    newIntcode.state = this.state;
+    newIntcode.pausePredicate = this.pausePredicate;
+    return newIntcode;
+  } 
 
   /**
    * Runs the program.
    */
   run() {
+    this.state = IntcodeState.RUNNING;
+
     while (1) {
       if (this.instructionPointer >= this.memory.length)
         throw new Error("Unexpected end of memory");
+
+      if (this.pausePredicate()) {
+        this.state = IntcodeState.PAUSED;
+        return;
+      }
 
       let opcode = this.memory[this.instructionPointer];
       let parameters;
@@ -103,6 +151,7 @@ export class Intcode {
 
         // Halt
         case 99:
+          this.state = IntcodeState.HALTED;
           return;
 
         default:
@@ -159,3 +208,10 @@ export class Intcode {
     return parameters;
   }
 }
+
+export const IntcodeState = Object.freeze({
+  RESET: 0,
+  RUNNING: 0,
+  PAUSED: 1,
+  HALTED: 2
+});

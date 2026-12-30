@@ -464,6 +464,10 @@ export const years = [
       {
         name: "Day 6: Universal Orbit Map", path: "./2019/06", taskUrl: "https://adventofcode.com/2019/day/6",
         answers: {part1: 54, part2: 4}
+      },
+      {
+        name: "Day 7: Amplification Circuit", path: "./2019/07", taskUrl: "https://adventofcode.com/2019/day/7",
+        answers: {part1: 65210, part2: 76543}
       }
     ],
   },

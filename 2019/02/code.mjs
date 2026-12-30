@@ -60,13 +60,11 @@ export default class  {
 
       // Find the noun and the verb that cause the program to produce the output 19690720
       else {
-        let initialMemory = intcode.memory.slice();
         let requiredOutput = 19690720;
         let error = false;
         for (noun = 0; noun <= 99 && (noun == 0 || error || intcode.memory[0] != requiredOutput); noun++) {
           for (verb = 0; verb <= 99 && (verb == 0 || error || intcode.memory[0] != requiredOutput); verb++) {
-            intcode.memory = initialMemory.slice();
-            intcode.instructionPointer = 0;
+            intcode.reset();
             intcode.memory[1] = noun;
             intcode.memory[2] = verb;
             error = false;
