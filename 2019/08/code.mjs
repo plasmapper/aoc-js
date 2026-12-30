@@ -108,7 +108,7 @@ export default class  {
           pixelMap.draw(image);
         }
 
-        return `\n${image.map(line => line.join("")).join("\n")}\n`;
+        return `\n${image.map(line => line.map(e => e != 0 ? "#" : ".").join("")).join("\n")}\n`;
       }
     }
     

@@ -471,7 +471,7 @@ export const years = [
       },
       {
         name: "Day 8: Space Image Format", path: "./2019/08", taskUrl: "https://adventofcode.com/2019/day/8",
-        answers: {part1: 3, part2: "\n01\n10\n"}
+        answers: {part1: 3, part2: "\n.#\n#.\n"}
       },
       {
         name: "Day 9: Sensor Boost", path: "./2019/09", taskUrl: "https://adventofcode.com/2019/day/9",
@@ -480,6 +480,10 @@ export const years = [
       {
         name: "Day 10: Monitoring Station", path: "./2019/10", taskUrl: "https://adventofcode.com/2019/day/10",
         answers: {part1: 210, part2: 802}
+      },
+      {
+        name: "Day 11: Space Police", path: "./2019/11", taskUrl: "https://adventofcode.com/2019/day/11",
+        answers: {part1: 1, part2: "\n..\n"}
       }
     ],
   },
