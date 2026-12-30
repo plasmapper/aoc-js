@@ -32,11 +32,11 @@ export default class  {
   }
 
   /**
-   * Finds the highest signal that can be sent to the thrusters (part 1).
+   * Finds the highest signal that can be sent to the thrusters.
    * @param {number} part Puzzle part.
    * @param {string} input Puzzle input.
    * @param {boolean} visualization Enable visualization.
-   * @returns {number} Highest signal that can be sent to the thrusters (part 1).
+   * @returns {number} Highest signal that can be sent to the thrusters.
    */
   async solve(part, input, visualization) {
     try {

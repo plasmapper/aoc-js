@@ -107,7 +107,7 @@ export default class {
       if (part == 1)
         return pixelMap.image.reduce((acc, line) => acc + line.reduce((lineAcc, e) => lineAcc + (e ? 1 : 0), 0), 0);
       else
-        return `\n${pixelMap.image.map(line => line.map(e => e != 0 ? "#" : ".").join("")).join("\n")}\n`
+        return `\n${pixelMap.image.map(line => line.map(e => e != 0 ? "#" : ".").join("")).join("\n")}\n`;
     }
 
     finally {

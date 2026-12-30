@@ -468,6 +468,10 @@ export const years = [
       {
         name: "Day 7: Amplification Circuit", path: "./2019/07", taskUrl: "https://adventofcode.com/2019/day/7",
         answers: {part1: 65210, part2: 76543}
+      },
+      {
+        name: "Day 8: Space Image Format", path: "./2019/08", taskUrl: "https://adventofcode.com/2019/day/8",
+        answers: {part1: 3, part2: "\n01\n10\n"}
       }
     ],
   },

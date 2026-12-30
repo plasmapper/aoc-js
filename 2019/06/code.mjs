@@ -60,7 +60,7 @@ export default class  {
    * @param {number} part Puzzle part.
    * @param {string} input Puzzle input.
    * @param {boolean} visualization Enable visualization.
-   * @returns {string} Total number of orbits (part 1) or the minimum number of transfers to move to the same orbit with Santa (part 2).
+   * @returns {number} Total number of orbits (part 1) or the minimum number of transfers to move to the same orbit with Santa (part 2).
    */
   async solve(part, input, visualization) {
     try {
