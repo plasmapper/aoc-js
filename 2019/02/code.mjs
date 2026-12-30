@@ -51,9 +51,9 @@ export default class  {
       let noun, verb;
       // Run the program
       if (part == 1) {
-        if (intcode.memory.length > 20) {
-          intcode.memory[1] = 12;
-          intcode.memory[2] = 2;
+        if (intcode.initialMemory.length > 20) {
+          intcode.writeMemory(1, 12);
+          intcode.writeMemory(2, 2);
         }
         intcode.run();
       }
@@ -62,11 +62,11 @@ export default class  {
       else {
         let requiredOutput = 19690720;
         let error = false;
-        for (noun = 0; noun <= 99 && (noun == 0 || error || intcode.memory[0] != requiredOutput); noun++) {
-          for (verb = 0; verb <= 99 && (verb == 0 || error || intcode.memory[0] != requiredOutput); verb++) {
+        for (noun = 0; noun <= 99 && (noun == 0 || error || intcode.readMemory(0) != requiredOutput); noun++) {
+          for (verb = 0; verb <= 99 && (verb == 0 || error || intcode.readMemory(0) != requiredOutput); verb++) {
             intcode.reset();
-            intcode.memory[1] = noun;
-            intcode.memory[2] = verb;
+            intcode.writeMemory(1, noun);
+            intcode.writeMemory(2, verb);
             error = false;
             try {
               intcode.run();
@@ -77,7 +77,7 @@ export default class  {
           }
         }
 
-        if (error || intcode.memory[0] != requiredOutput)
+        if (error || intcode.readMemory(0) != requiredOutput)
           throw new Error("Solution not found");
         noun--;
         verb--;
@@ -87,11 +87,12 @@ export default class  {
       }
 
       if (visualization) {
+        let memoryValues = [...intcode.memory.values()];
         visConsole.addLine("Memory:");
-        visConsole.addLine(`<span class="highlighted">${intcode.memory[0]}</span>${intcode.memory.length > 1 ? `, ${intcode.memory.slice(1).join(", ")}` : ""}`);
+        visConsole.addLine(`<span class="highlighted">${memoryValues[0]}</span>${memoryValues.length > 1 ? `, ${memoryValues.slice(1).join(", ")}` : ""}`);
       }
 
-      return part == 1 ? intcode.memory[0] : 100 * noun + verb;
+      return part == 1 ? intcode.readMemory(0) : 100 * noun + verb;
     }
     
     finally {

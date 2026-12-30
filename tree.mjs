@@ -472,6 +472,10 @@ export const years = [
       {
         name: "Day 8: Space Image Format", path: "./2019/08", taskUrl: "https://adventofcode.com/2019/day/8",
         answers: {part1: 3, part2: "\n01\n10\n"}
+      },
+      {
+        name: "Day 9: Sensor Boost", path: "./2019/09", taskUrl: "https://adventofcode.com/2019/day/9",
+        answers: {part1: 1125899906842624, part2: 1125899906842624}
       }
     ],
   },
