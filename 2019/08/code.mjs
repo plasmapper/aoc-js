@@ -73,7 +73,7 @@ export default class  {
 
         let fewestNumberOf0 = Math.min(...numberOf0InLayers);
         if (numberOf0InLayers.filter((e, i) => e == fewestNumberOf0).length > 1)
-          throw new Error("More than 1 layer contains the fewest 0 digits");
+          throw new Error("More than one layer contains the fewest 0 digits");
         let layerIndex = numberOf0InLayers.indexOf(fewestNumberOf0);
 
         if (visualization) {

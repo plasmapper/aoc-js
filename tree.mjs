@@ -476,6 +476,10 @@ export const years = [
       {
         name: "Day 9: Sensor Boost", path: "./2019/09", taskUrl: "https://adventofcode.com/2019/day/9",
         answers: {part1: 1125899906842624, part2: 1125899906842624}
+      },
+      {
+        name: "Day 10: Monitoring Station", path: "./2019/10", taskUrl: "https://adventofcode.com/2019/day/10",
+        answers: {part1: 210, part2: 802}
       }
     ],
   },
