@@ -484,6 +484,10 @@ export const years = [
       {
         name: "Day 11: Space Police", path: "./2019/11", taskUrl: "https://adventofcode.com/2019/day/11",
         answers: {part1: 1, part2: "\n..\n"}
+      },
+      {
+        name: " Day 12: The N-Body Problem", path: "./2019/12", taskUrl: "https://adventofcode.com/2019/day/12",
+        answers: {part1: 1940, part2: 4686774924}
       }
     ],
   },
